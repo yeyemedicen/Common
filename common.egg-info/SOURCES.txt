@@ -8,5 +8,5 @@ common/xml2hdf5.py
 common.egg-info/PKG-INFO
 common.egg-info/SOURCES.txt
 common.egg-info/dependency_links.txt
-common.egg-info/entry_points.txt
+common.egg-info/requires.txt
 common.egg-info/top_level.txt

@@ -66,6 +66,17 @@ def get_git_rev_hash(path):
     Returns:
         hex_sha of HEAD
     '''
-    git_repo = git.Repo(os.path.dirname(os.path.realpath(path)),
-                        search_parent_directories=True)
-    return git_repo.head.object.name_rev
+    try:
+        git_repo = git.Repo(os.path.dirname(os.path.realpath(path)),
+                            search_parent_directories=True)
+        return git_repo.head.object.name_rev
+    except (git.exc.InvalidGitRepositoryError, git.exc.NoSuchPathError, ValueError):
+        # a pip-installed (non-editable) package lives in site-packages, not in a
+        # git checkout: record the installed version instead of failing the run
+        try:
+            from importlib.metadata import distribution
+            from pathlib import Path
+            pkg = Path(os.path.realpath(path)).parent.name
+            return 'installed %s %s (no git checkout)' % (pkg, distribution(pkg).version)
+        except Exception:
+            return 'unknown (no git checkout)'

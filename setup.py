@@ -1,42 +1,27 @@
+'''Common: shared I/O and utilities of the DOLFINx solvers (NSx, Hyperelasticity, JellyFSI).
+
+    pip install git+https://github.com/yeyemedicen/Common.git      # or, from a clone:  pip install -e .
+DOLFINx, mpi4py and petsc4py come from the conda environment, never from pip.
+'''
 import os
-from distutils.core import setup
-from codecs import open
-
-from common import __version__
-
-'''
-    Install with
-        $ pip install --user
-    or
-        $ pip install -e . --user
-    for an editable development build (no need to reinstall package after
-    modifications).
-'''
+from setuptools import setup, find_packages
 
 here = os.path.abspath(os.path.dirname(__file__))
-with open(os.path.join(here, 'README.md'), encoding='utf-8') as f:
-    long_description = f.read()
+about = {}
+exec(open(os.path.join(here, 'common', '__init__.py')).read(), about)
 
 setup(
     name='common',
-    packages=['common'],
-    version=__version__,
+    version=about['__version__'],
+    packages=find_packages(include=['common', 'common.*']),
     description='Common functions for FEniCS based solvers',
-    long_description=long_description,
+    long_description=open(os.path.join(here, 'README.md'), encoding='utf-8').read(),
+    long_description_content_type='text/markdown',
     author='David Nolte',
     author_email='dnolte@dim.uchile.cl',
-    url='http://gitlab.dim.uchile.cl/biomed/Common',
-    # requires=['numpy (>=1.7)', 'scipy (>=0.13)'],
+    url='https://github.com/yeyemedicen/Common',
     license='MIT',
-    classifiers=[
-        'Development Status :: 3 - Alpha',
-        'Intended Audience :: Science/Research',
-        'License :: OSI Approved :: MIT License',
-        'Programming Language :: Python',
-        'Topic :: Scientific/Engineering :: Mathematics'
-    ],
-    entry_points={
-        'console_scripts': [
-            'xml2hdf5 = common.xml2hdf5:_main']
-    }
+    python_requires='>=3.9',
+    install_requires=['numpy', 'h5py', 'ruamel.yaml', 'GitPython'],
+
 )
